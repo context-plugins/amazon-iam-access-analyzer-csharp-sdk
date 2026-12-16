@@ -51,4 +51,30 @@ public sealed class Resource
             _auth.Sigv4,
             requestOptions,
             cancellationToken);
+
+    /// <summary>
+    /// Start Resource Scan
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="StartResourceScanError"/> instance.</returns>
+    /// <remarks>
+    /// Immediately starts a scan of the policies applied to the specified resource. This action is supported only for external access analyzers.
+    /// </remarks>
+    public Task<ApiResult<string, StartResourceScanError>> StartResourceScanAsResult(StartResourceScanRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/resource/scan"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            StartResourceScanError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
 }

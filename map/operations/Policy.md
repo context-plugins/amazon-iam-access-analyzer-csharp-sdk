@@ -12,6 +12,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Signature**: `CancelPolicyGeneration(CancelPolicyGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, CancelPolicyGenerationError>> CancelPolicyGenerationAsResult(CancelPolicyGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelPolicyGenerationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `CheckAccessNotGranted(CheckAccessNotGrantedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CheckAccessNotGrantedResponse`
+- **Result**: `Task<ApiResult<CheckAccessNotGrantedResponse, CheckAccessNotGrantedError>> CheckAccessNotGrantedAsResult(CheckAccessNotGrantedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CheckAccessNotGrantedError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetUnprocessableEntityException([NotNullWhen(true)] out UnprocessableEntityException? value)` [422] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -49,6 +51,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `CheckNoNewAccess(CheckNoNewAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CheckNoNewAccessResponse`
+- **Result**: `Task<ApiResult<CheckNoNewAccessResponse, CheckNoNewAccessError>> CheckNoNewAccessAsResult(CheckNoNewAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CheckNoNewAccessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetUnprocessableEntityException([NotNullWhen(true)] out UnprocessableEntityException? value)` [422] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `CheckNoPublicAccess(CheckNoPublicAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CheckNoPublicAccessResponse`
+- **Result**: `Task<ApiResult<CheckNoPublicAccessResponse, CheckNoPublicAccessError>> CheckNoPublicAccessAsResult(CheckNoPublicAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CheckNoPublicAccessError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidParameterException([NotNullWhen(true)] out InvalidParameterException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetUnprocessableEntityException([NotNullWhen(true)] out UnprocessableEntityException? value)` [422] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
   - required: `JobId`
 - **Query params (wire ← C#)**: `includeResourcePlaceholders` ← `IncludeResourcePlaceholders`, `includeServiceLevelTemplate` ← `IncludeServiceLevelTemplate`
 - **Returns**: `GetGeneratedPolicyResponse`
+- **Result**: `Task<ApiResult<GetGeneratedPolicyResponse, GetGeneratedPolicyError>> GetGeneratedPolicyAsResult(GetGeneratedPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetGeneratedPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +115,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Signature**: `ListPolicyGenerations(ListPolicyGenerationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `principalArn` ← `PrincipalArn`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListPolicyGenerationsResponse`
+- **Result**: `Task<ApiResult<ListPolicyGenerationsResponse, ListPolicyGenerationsError>> ListPolicyGenerationsAsResult(ListPolicyGenerationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPolicyGenerationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -128,6 +134,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Auth**: `options.Sigv4`
 - **Signature**: `StartPolicyGeneration(StartPolicyGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `StartPolicyGenerationResponse`
+- **Result**: `Task<ApiResult<StartPolicyGenerationResponse, StartPolicyGenerationError>> StartPolicyGenerationAsResult(StartPolicyGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartPolicyGenerationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -150,6 +157,7 @@ Accessor: `client.Policy` · Source: `src/AmazonIamAccessAnalyzer/Api/Policy.cs`
 - **Signature**: `ValidatePolicy(ValidatePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ValidatePolicyResponse`
+- **Result**: `Task<ApiResult<ValidatePolicyResponse, ValidatePolicyError>> ValidatePolicyAsResult(ValidatePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ValidatePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

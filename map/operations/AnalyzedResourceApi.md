@@ -13,6 +13,7 @@ Accessor: `client.AnalyzedResourceApi` · Source: `src/AmazonIamAccessAnalyzer/A
   - required: `AnalyzerArn`, `ResourceArn`
 - **Query params (wire ← C#)**: `analyzerArn` ← `AnalyzerArn`, `resourceArn` ← `ResourceArn`
 - **Returns**: `GetAnalyzedResourceResponse`
+- **Result**: `Task<ApiResult<GetAnalyzedResourceResponse, GetAnalyzedResourceError>> GetAnalyzedResourceAsResult(GetAnalyzedResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAnalyzedResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.AnalyzedResourceApi` · Source: `src/AmazonIamAccessAnalyzer/A
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListAnalyzedResources(ListAnalyzedResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListAnalyzedResourcesResponse`
+- **Result**: `Task<ApiResult<ListAnalyzedResourcesResponse, ListAnalyzedResourcesError>> ListAnalyzedResourcesAsResult(ListAnalyzedResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAnalyzedResourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

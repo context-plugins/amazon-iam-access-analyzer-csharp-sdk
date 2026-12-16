@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateAccessPreviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPreviewApi.CreateAccessPreviewAsResult(new CreateAccessPreviewRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAccessPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateAccessPreviewError> ex)
 **OnSuccess**: <code>[CreateAccessPreviewResponse](src/AmazonIamAccessAnalyzer/Models/CreateAccessPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CreateAccessPreviewError](src/AmazonIamAccessAnalyzer/Errors/CreateAccessPreviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAccessPreviewResponse, CreateAccessPreviewError&gt;&gt; CreateAccessPreviewAsResult(CreateAccessPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +145,34 @@ catch (ApiException<GetAccessPreviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPreviewApi.GetAccessPreviewAsResult(new GetAccessPreviewRequest
+{
+    AccessPreviewId = "some example string",
+    AnalyzerArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAccessPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +191,8 @@ catch (ApiException<GetAccessPreviewError> ex)
 **OnSuccess**: <code>[GetAccessPreviewResponse](src/AmazonIamAccessAnalyzer/Models/GetAccessPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetAccessPreviewError](src/AmazonIamAccessAnalyzer/Errors/GetAccessPreviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAccessPreviewResponse, GetAccessPreviewError&gt;&gt; GetAccessPreviewAsResult(GetAccessPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -188,6 +244,33 @@ catch (ApiException<ListAccessPreviewFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPreviewApi.ListAccessPreviewFindingsAsResult(new ListAccessPreviewFindingsRequest
+{
+    AccessPreviewId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccessPreviewFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -206,6 +289,8 @@ catch (ApiException<ListAccessPreviewFindingsError> ex)
 **OnSuccess**: <code>[ListAccessPreviewFindingsResponse](src/AmazonIamAccessAnalyzer/Models/ListAccessPreviewFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListAccessPreviewFindingsError](src/AmazonIamAccessAnalyzer/Errors/ListAccessPreviewFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccessPreviewFindingsResponse, ListAccessPreviewFindingsError&gt;&gt; ListAccessPreviewFindingsAsResult(ListAccessPreviewFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -257,6 +342,33 @@ catch (ApiException<ListAccessPreviewsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccessPreviewApi.ListAccessPreviewsAsResult(new ListAccessPreviewsRequest
+{
+    AnalyzerArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAccessPreviewsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -275,6 +387,8 @@ catch (ApiException<ListAccessPreviewsError> ex)
 **OnSuccess**: <code>[ListAccessPreviewsResponse](src/AmazonIamAccessAnalyzer/Models/ListAccessPreviewsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListAccessPreviewsError](src/AmazonIamAccessAnalyzer/Errors/ListAccessPreviewsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAccessPreviewsResponse, ListAccessPreviewsError&gt;&gt; ListAccessPreviewsAsResult(ListAccessPreviewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -331,6 +445,34 @@ catch (ApiException<GetAnalyzedResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnalyzedResourceApi.GetAnalyzedResourceAsResult(new GetAnalyzedResourceRequest
+{
+    AnalyzerArn = "some example string",
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAnalyzedResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -349,6 +491,8 @@ catch (ApiException<GetAnalyzedResourceError> ex)
 **OnSuccess**: <code>[GetAnalyzedResourceResponse](src/AmazonIamAccessAnalyzer/Models/GetAnalyzedResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetAnalyzedResourceError](src/AmazonIamAccessAnalyzer/Errors/GetAnalyzedResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAnalyzedResourceResponse, GetAnalyzedResourceError&gt;&gt; GetAnalyzedResourceAsResult(GetAnalyzedResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -397,6 +541,30 @@ catch (ApiException<ListAnalyzedResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AnalyzedResourceApi.ListAnalyzedResourcesAsResult(new ListAnalyzedResourcesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnalyzedResourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -415,6 +583,8 @@ catch (ApiException<ListAnalyzedResourcesError> ex)
 **OnSuccess**: <code>[ListAnalyzedResourcesResponse](src/AmazonIamAccessAnalyzer/Models/ListAnalyzedResourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListAnalyzedResourcesError](src/AmazonIamAccessAnalyzer/Errors/ListAnalyzedResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnalyzedResourcesResponse, ListAnalyzedResourcesError&gt;&gt; ListAnalyzedResourcesAsResult(ListAnalyzedResourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -467,6 +637,30 @@ catch (ApiException<CreateAnalyzerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.CreateAnalyzerAsResult(new CreateAnalyzerRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAnalyzerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -485,6 +679,8 @@ catch (ApiException<CreateAnalyzerError> ex)
 **OnSuccess**: <code>[CreateAnalyzerResponse](src/AmazonIamAccessAnalyzer/Models/CreateAnalyzerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CreateAnalyzerError](src/AmazonIamAccessAnalyzer/Errors/CreateAnalyzerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAnalyzerResponse, CreateAnalyzerError&gt;&gt; CreateAnalyzerAsResult(CreateAnalyzerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -536,6 +732,33 @@ catch (ApiException<CreateArchiveRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.CreateArchiveRuleAsResult(new CreateArchiveRuleRequest
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -554,6 +777,8 @@ catch (ApiException<CreateArchiveRuleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CreateArchiveRuleError](src/AmazonIamAccessAnalyzer/Errors/CreateArchiveRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, CreateArchiveRuleError&gt;&gt; CreateArchiveRuleAsResult(CreateArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -605,6 +830,33 @@ catch (ApiException<DeleteAnalyzerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.DeleteAnalyzerAsResult(new DeleteAnalyzerRequest
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -623,6 +875,8 @@ catch (ApiException<DeleteAnalyzerError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[DeleteAnalyzerError](src/AmazonIamAccessAnalyzer/Errors/DeleteAnalyzerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteAnalyzerError&gt;&gt; DeleteAnalyzerAsResult(DeleteAnalyzerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -675,6 +929,34 @@ catch (ApiException<DeleteArchiveRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.DeleteArchiveRuleAsResult(new DeleteArchiveRuleRequest
+{
+    AnalyzerName = "some example string",
+    RuleName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -693,6 +975,8 @@ catch (ApiException<DeleteArchiveRuleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[DeleteArchiveRuleError](src/AmazonIamAccessAnalyzer/Errors/DeleteArchiveRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteArchiveRuleError&gt;&gt; DeleteArchiveRuleAsResult(DeleteArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -741,6 +1025,30 @@ catch (ApiException<GetAnalyzerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.GetAnalyzerAsResult(new GetAnalyzerRequest { AnalyzerName = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAnalyzerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -759,6 +1067,8 @@ catch (ApiException<GetAnalyzerError> ex)
 **OnSuccess**: <code>[GetAnalyzerResponse](src/AmazonIamAccessAnalyzer/Models/GetAnalyzerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetAnalyzerError](src/AmazonIamAccessAnalyzer/Errors/GetAnalyzerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAnalyzerResponse, GetAnalyzerError&gt;&gt; GetAnalyzerAsResult(GetAnalyzerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -811,6 +1121,34 @@ catch (ApiException<GetArchiveRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.GetArchiveRuleAsResult(new GetArchiveRuleRequest
+{
+    AnalyzerName = "some example string",
+    RuleName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetArchiveRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -829,6 +1167,8 @@ catch (ApiException<GetArchiveRuleError> ex)
 **OnSuccess**: <code>[GetArchiveRuleResponse](src/AmazonIamAccessAnalyzer/Models/GetArchiveRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetArchiveRuleError](src/AmazonIamAccessAnalyzer/Errors/GetArchiveRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetArchiveRuleResponse, GetArchiveRuleError&gt;&gt; GetArchiveRuleAsResult(GetArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -877,6 +1217,30 @@ catch (ApiException<GetFindingsStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.GetFindingsStatisticsAsResult(new GetFindingsStatisticsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingsStatisticsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -895,6 +1259,8 @@ catch (ApiException<GetFindingsStatisticsError> ex)
 **OnSuccess**: <code>[GetFindingsStatisticsResponse](src/AmazonIamAccessAnalyzer/Models/GetFindingsStatisticsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetFindingsStatisticsError](src/AmazonIamAccessAnalyzer/Errors/GetFindingsStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingsStatisticsResponse, GetFindingsStatisticsError&gt;&gt; GetFindingsStatisticsAsResult(GetFindingsStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -943,6 +1309,30 @@ catch (ApiException<ListAnalyzersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.ListAnalyzersAsResult(new ListAnalyzersRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAnalyzersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -961,6 +1351,8 @@ catch (ApiException<ListAnalyzersError> ex)
 **OnSuccess**: <code>[ListAnalyzersResponse](src/AmazonIamAccessAnalyzer/Models/ListAnalyzersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListAnalyzersError](src/AmazonIamAccessAnalyzer/Errors/ListAnalyzersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAnalyzersResponse, ListAnalyzersError&gt;&gt; ListAnalyzersAsResult(ListAnalyzersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1012,6 +1404,33 @@ catch (ApiException<ListArchiveRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.ListArchiveRulesAsResult(new ListArchiveRulesRequest
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListArchiveRulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1030,6 +1449,8 @@ catch (ApiException<ListArchiveRulesError> ex)
 **OnSuccess**: <code>[ListArchiveRulesResponse](src/AmazonIamAccessAnalyzer/Models/ListArchiveRulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListArchiveRulesError](src/AmazonIamAccessAnalyzer/Errors/ListArchiveRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListArchiveRulesResponse, ListArchiveRulesError&gt;&gt; ListArchiveRulesAsResult(ListArchiveRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1081,6 +1502,33 @@ catch (ApiException<UpdateAnalyzerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.UpdateAnalyzerAsResult(new UpdateAnalyzerRequest
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAnalyzerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1099,6 +1547,8 @@ catch (ApiException<UpdateAnalyzerError> ex)
 **OnSuccess**: <code>[UpdateAnalyzerResponse](src/AmazonIamAccessAnalyzer/Models/UpdateAnalyzerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[UpdateAnalyzerError](src/AmazonIamAccessAnalyzer/Errors/UpdateAnalyzerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAnalyzerResponse, UpdateAnalyzerError&gt;&gt; UpdateAnalyzerAsResult(UpdateAnalyzerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1151,6 +1601,34 @@ catch (ApiException<UpdateArchiveRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Analyzer.UpdateArchiveRuleAsResult(new UpdateArchiveRuleRequest
+{
+    AnalyzerName = "some example string",
+    RuleName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1169,6 +1647,8 @@ catch (ApiException<UpdateArchiveRuleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[UpdateArchiveRuleError](src/AmazonIamAccessAnalyzer/Errors/UpdateArchiveRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateArchiveRuleError&gt;&gt; UpdateArchiveRuleAsResult(UpdateArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1221,6 +1701,30 @@ catch (ApiException<ApplyArchiveRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ArchiveRule.ApplyArchiveRuleAsResult(new ApplyArchiveRuleRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1239,6 +1743,8 @@ catch (ApiException<ApplyArchiveRuleError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ApplyArchiveRuleError](src/AmazonIamAccessAnalyzer/Errors/ApplyArchiveRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, ApplyArchiveRuleError&gt;&gt; ApplyArchiveRuleAsResult(ApplyArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1290,6 +1796,33 @@ catch (ApiException<CreateArchiveRule2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ArchiveRule.CreateArchiveRule2AsResult(new CreateArchiveRule2Request
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1308,6 +1841,8 @@ catch (ApiException<CreateArchiveRule2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CreateArchiveRule2Error](src/AmazonIamAccessAnalyzer/Errors/CreateArchiveRule2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, CreateArchiveRule2Error&gt;&gt; CreateArchiveRule2AsResult(CreateArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1360,6 +1895,34 @@ catch (ApiException<DeleteArchiveRule2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ArchiveRule.DeleteArchiveRule2AsResult(new DeleteArchiveRule2Request
+{
+    AnalyzerName = "some example string",
+    RuleName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1378,6 +1941,8 @@ catch (ApiException<DeleteArchiveRule2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[DeleteArchiveRule2Error](src/AmazonIamAccessAnalyzer/Errors/DeleteArchiveRule2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteArchiveRule2Error&gt;&gt; DeleteArchiveRule2AsResult(DeleteArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1430,6 +1995,34 @@ catch (ApiException<GetArchiveRule2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ArchiveRule.GetArchiveRule2AsResult(new GetArchiveRule2Request
+{
+    AnalyzerName = "some example string",
+    RuleName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetArchiveRuleResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1448,6 +2041,8 @@ catch (ApiException<GetArchiveRule2Error> ex)
 **OnSuccess**: <code>[GetArchiveRuleResponse](src/AmazonIamAccessAnalyzer/Models/GetArchiveRuleResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetArchiveRule2Error](src/AmazonIamAccessAnalyzer/Errors/GetArchiveRule2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetArchiveRuleResponse, GetArchiveRule2Error&gt;&gt; GetArchiveRule2AsResult(GetArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1499,6 +2094,33 @@ catch (ApiException<ListArchiveRules2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ArchiveRule.ListArchiveRules2AsResult(new ListArchiveRules2Request
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListArchiveRulesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1517,6 +2139,8 @@ catch (ApiException<ListArchiveRules2Error> ex)
 **OnSuccess**: <code>[ListArchiveRulesResponse](src/AmazonIamAccessAnalyzer/Models/ListArchiveRulesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListArchiveRules2Error](src/AmazonIamAccessAnalyzer/Errors/ListArchiveRules2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListArchiveRulesResponse, ListArchiveRules2Error&gt;&gt; ListArchiveRules2AsResult(ListArchiveRules2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1569,6 +2193,34 @@ catch (ApiException<UpdateArchiveRule2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ArchiveRule.UpdateArchiveRule2AsResult(new UpdateArchiveRule2Request
+{
+    AnalyzerName = "some example string",
+    RuleName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1587,6 +2239,8 @@ catch (ApiException<UpdateArchiveRule2Error> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[UpdateArchiveRule2Error](src/AmazonIamAccessAnalyzer/Errors/UpdateArchiveRule2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateArchiveRule2Error&gt;&gt; UpdateArchiveRule2AsResult(UpdateArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1643,6 +2297,34 @@ catch (ApiException<GetFindingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FindingApi.GetFindingAsResult(new GetFindingRequest
+{
+    Id = "some example string",
+    AnalyzerArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1661,6 +2343,8 @@ catch (ApiException<GetFindingError> ex)
 **OnSuccess**: <code>[GetFindingResponse](src/AmazonIamAccessAnalyzer/Models/GetFindingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetFindingError](src/AmazonIamAccessAnalyzer/Errors/GetFindingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingResponse, GetFindingError&gt;&gt; GetFindingAsResult(GetFindingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1709,6 +2393,30 @@ catch (ApiException<ListFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FindingApi.ListFindingsAsResult(new ListFindingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFindingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1727,6 +2435,8 @@ catch (ApiException<ListFindingsError> ex)
 **OnSuccess**: <code>[ListFindingsResponse](src/AmazonIamAccessAnalyzer/Models/ListFindingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListFindingsError](src/AmazonIamAccessAnalyzer/Errors/ListFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFindingsResponse, ListFindingsError&gt;&gt; ListFindingsAsResult(ListFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1775,6 +2485,30 @@ catch (ApiException<UpdateFindingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FindingApi.UpdateFindingsAsResult(new UpdateFindingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1793,6 +2527,8 @@ catch (ApiException<UpdateFindingsError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[UpdateFindingsError](src/AmazonIamAccessAnalyzer/Errors/UpdateFindingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UpdateFindingsError&gt;&gt; UpdateFindingsAsResult(UpdateFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1845,6 +2581,30 @@ catch (ApiException<CreateServiceLinkedAnalyzerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateServiceLinkedAnalyzerAsResult(new CreateServiceLinkedAnalyzerRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateServiceLinkedAnalyzerResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1863,6 +2623,8 @@ catch (ApiException<CreateServiceLinkedAnalyzerError> ex)
 **OnSuccess**: <code>[CreateServiceLinkedAnalyzerResponse](src/AmazonIamAccessAnalyzer/Models/CreateServiceLinkedAnalyzerResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CreateServiceLinkedAnalyzerError](src/AmazonIamAccessAnalyzer/Errors/CreateServiceLinkedAnalyzerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateServiceLinkedAnalyzerResponse, CreateServiceLinkedAnalyzerError&gt;&gt; CreateServiceLinkedAnalyzerAsResult(CreateServiceLinkedAnalyzerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1914,6 +2676,33 @@ catch (ApiException<DeleteServiceLinkedAnalyzerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteServiceLinkedAnalyzerAsResult(new DeleteServiceLinkedAnalyzerRequest
+{
+    AnalyzerName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1932,6 +2721,8 @@ catch (ApiException<DeleteServiceLinkedAnalyzerError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[DeleteServiceLinkedAnalyzerError](src/AmazonIamAccessAnalyzer/Errors/DeleteServiceLinkedAnalyzerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, DeleteServiceLinkedAnalyzerError&gt;&gt; DeleteServiceLinkedAnalyzerAsResult(DeleteServiceLinkedAnalyzerRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1984,6 +2775,34 @@ catch (ApiException<GenerateFindingRecommendationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GenerateFindingRecommendationAsResult(new GenerateFindingRecommendationRequest
+{
+    Id = "some example string",
+    AnalyzerArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2002,6 +2821,8 @@ catch (ApiException<GenerateFindingRecommendationError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GenerateFindingRecommendationError](src/AmazonIamAccessAnalyzer/Errors/GenerateFindingRecommendationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, GenerateFindingRecommendationError&gt;&gt; GenerateFindingRecommendationAsResult(GenerateFindingRecommendationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2054,6 +2875,34 @@ catch (ApiException<GetFindingRecommendationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetFindingRecommendationAsResult(new GetFindingRecommendationRequest
+{
+    Id = "some example string",
+    AnalyzerArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingRecommendationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2072,6 +2921,8 @@ catch (ApiException<GetFindingRecommendationError> ex)
 **OnSuccess**: <code>[GetFindingRecommendationResponse](src/AmazonIamAccessAnalyzer/Models/GetFindingRecommendationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetFindingRecommendationError](src/AmazonIamAccessAnalyzer/Errors/GetFindingRecommendationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingRecommendationResponse, GetFindingRecommendationError&gt;&gt; GetFindingRecommendationAsResult(GetFindingRecommendationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2124,6 +2975,34 @@ catch (ApiException<GetFindingV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetFindingV2AsResult(new GetFindingV2Request
+{
+    Id = "some example string",
+    AnalyzerArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetFindingV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2142,6 +3021,8 @@ catch (ApiException<GetFindingV2Error> ex)
 **OnSuccess**: <code>[GetFindingV2Response](src/AmazonIamAccessAnalyzer/Models/GetFindingV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetFindingV2Error](src/AmazonIamAccessAnalyzer/Errors/GetFindingV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetFindingV2Response, GetFindingV2Error&gt;&gt; GetFindingV2AsResult(GetFindingV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2190,6 +3071,30 @@ catch (ApiException<ListFindingsV2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListFindingsV2AsResult(new ListFindingsV2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFindingsV2Response
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2208,6 +3113,8 @@ catch (ApiException<ListFindingsV2Error> ex)
 **OnSuccess**: <code>[ListFindingsV2Response](src/AmazonIamAccessAnalyzer/Models/ListFindingsV2Response.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListFindingsV2Error](src/AmazonIamAccessAnalyzer/Errors/ListFindingsV2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFindingsV2Response, ListFindingsV2Error&gt;&gt; ListFindingsV2AsResult(ListFindingsV2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2263,6 +3170,33 @@ catch (ApiException<CancelPolicyGenerationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.CancelPolicyGenerationAsResult(new CancelPolicyGenerationRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2281,6 +3215,8 @@ catch (ApiException<CancelPolicyGenerationError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CancelPolicyGenerationError](src/AmazonIamAccessAnalyzer/Errors/CancelPolicyGenerationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, CancelPolicyGenerationError&gt;&gt; CancelPolicyGenerationAsResult(CancelPolicyGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2337,6 +3273,38 @@ catch (ApiException<CheckAccessNotGrantedError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.CheckAccessNotGrantedAsResult(new CheckAccessNotGrantedRequest
+{
+    Body = new PolicyCheckAccessNotGrantedRequest
+    {
+        PolicyDocument = "{\"Version\":\"2012-10-17\",\"Id\":\"123\",\"Statement\":[{\"Sid\":\"AllowJohnDoe\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:user/JohnDoe\"},\"Action\":\"s3:GetObject\",\"Resource\":\"*\"}]}",
+        Access = [new Access { Actions = ["s3:PutObject"] }],
+        PolicyType = "RESOURCE_POLICY",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CheckAccessNotGrantedResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2355,6 +3323,8 @@ catch (ApiException<CheckAccessNotGrantedError> ex)
 **OnSuccess**: <code>[CheckAccessNotGrantedResponse](src/AmazonIamAccessAnalyzer/Models/CheckAccessNotGrantedResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CheckAccessNotGrantedError](src/AmazonIamAccessAnalyzer/Errors/CheckAccessNotGrantedError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CheckAccessNotGrantedResponse, CheckAccessNotGrantedError&gt;&gt; CheckAccessNotGrantedAsResult(CheckAccessNotGrantedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2403,6 +3373,30 @@ catch (ApiException<CheckNoNewAccessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.CheckNoNewAccessAsResult(new CheckNoNewAccessRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CheckNoNewAccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2421,6 +3415,8 @@ catch (ApiException<CheckNoNewAccessError> ex)
 **OnSuccess**: <code>[CheckNoNewAccessResponse](src/AmazonIamAccessAnalyzer/Models/CheckNoNewAccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CheckNoNewAccessError](src/AmazonIamAccessAnalyzer/Errors/CheckNoNewAccessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CheckNoNewAccessResponse, CheckNoNewAccessError&gt;&gt; CheckNoNewAccessAsResult(CheckNoNewAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2476,6 +3472,37 @@ catch (ApiException<CheckNoPublicAccessError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.CheckNoPublicAccessAsResult(new CheckNoPublicAccessRequest
+{
+    Body = new PolicyCheckNoPublicAccessRequest
+    {
+        PolicyDocument = "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"Bob\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::111122223333:user/JohnDoe\"},\"Action\":[\"s3:GetObject\"]}]}",
+        ResourceType = "AWS::S3::Bucket",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CheckNoPublicAccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidParameterException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidParameterException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2494,6 +3521,8 @@ catch (ApiException<CheckNoPublicAccessError> ex)
 **OnSuccess**: <code>[CheckNoPublicAccessResponse](src/AmazonIamAccessAnalyzer/Models/CheckNoPublicAccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[CheckNoPublicAccessError](src/AmazonIamAccessAnalyzer/Errors/CheckNoPublicAccessError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CheckNoPublicAccessResponse, CheckNoPublicAccessError&gt;&gt; CheckNoPublicAccessAsResult(CheckNoPublicAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2545,6 +3574,33 @@ catch (ApiException<GetGeneratedPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.GetGeneratedPolicyAsResult(new GetGeneratedPolicyRequest
+{
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetGeneratedPolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2563,6 +3619,8 @@ catch (ApiException<GetGeneratedPolicyError> ex)
 **OnSuccess**: <code>[GetGeneratedPolicyResponse](src/AmazonIamAccessAnalyzer/Models/GetGeneratedPolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[GetGeneratedPolicyError](src/AmazonIamAccessAnalyzer/Errors/GetGeneratedPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetGeneratedPolicyResponse, GetGeneratedPolicyError&gt;&gt; GetGeneratedPolicyAsResult(GetGeneratedPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2611,6 +3669,30 @@ catch (ApiException<ListPolicyGenerationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.ListPolicyGenerationsAsResult(new ListPolicyGenerationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPolicyGenerationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2629,6 +3711,8 @@ catch (ApiException<ListPolicyGenerationsError> ex)
 **OnSuccess**: <code>[ListPolicyGenerationsResponse](src/AmazonIamAccessAnalyzer/Models/ListPolicyGenerationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListPolicyGenerationsError](src/AmazonIamAccessAnalyzer/Errors/ListPolicyGenerationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPolicyGenerationsResponse, ListPolicyGenerationsError&gt;&gt; ListPolicyGenerationsAsResult(ListPolicyGenerationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2677,6 +3761,30 @@ catch (ApiException<StartPolicyGenerationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.StartPolicyGenerationAsResult(new StartPolicyGenerationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartPolicyGenerationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2695,6 +3803,8 @@ catch (ApiException<StartPolicyGenerationError> ex)
 **OnSuccess**: <code>[StartPolicyGenerationResponse](src/AmazonIamAccessAnalyzer/Models/StartPolicyGenerationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[StartPolicyGenerationError](src/AmazonIamAccessAnalyzer/Errors/StartPolicyGenerationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartPolicyGenerationResponse, StartPolicyGenerationError&gt;&gt; StartPolicyGenerationAsResult(StartPolicyGenerationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2743,6 +3853,30 @@ catch (ApiException<ValidatePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policy.ValidatePolicyAsResult(new ValidatePolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ValidatePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2761,6 +3895,8 @@ catch (ApiException<ValidatePolicyError> ex)
 **OnSuccess**: <code>[ValidatePolicyResponse](src/AmazonIamAccessAnalyzer/Models/ValidatePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ValidatePolicyError](src/AmazonIamAccessAnalyzer/Errors/ValidatePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ValidatePolicyResponse, ValidatePolicyError&gt;&gt; ValidatePolicyAsResult(ValidatePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2813,6 +3949,30 @@ catch (ApiException<StartResourceScanError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Resource.StartResourceScanAsResult(new StartResourceScanRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2831,6 +3991,8 @@ catch (ApiException<StartResourceScanError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[StartResourceScanError](src/AmazonIamAccessAnalyzer/Errors/StartResourceScanError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, StartResourceScanError&gt;&gt; StartResourceScanAsResult(StartResourceScanRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2886,6 +4048,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2904,6 +4093,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonIamAccessAnalyzer/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonIamAccessAnalyzer/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2952,6 +4143,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2970,6 +4185,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonIamAccessAnalyzer/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3022,6 +4239,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3040,6 +4285,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonIamAccessAnalyzer/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonIamAccessAnalyzer/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

@@ -11,6 +11,7 @@ Accessor: `client.ArchiveRule` · Source: `src/AmazonIamAccessAnalyzer/Api/Archi
 - **Auth**: `options.Sigv4`
 - **Signature**: `ApplyArchiveRule(ApplyArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, ApplyArchiveRuleError>> ApplyArchiveRuleAsResult(ApplyArchiveRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ApplyArchiveRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.ArchiveRule` · Source: `src/AmazonIamAccessAnalyzer/Api/Archi
 - **Signature**: `CreateArchiveRule2(CreateArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AnalyzerName`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, CreateArchiveRule2Error>> CreateArchiveRule2AsResult(CreateArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateArchiveRule2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.ArchiveRule` · Source: `src/AmazonIamAccessAnalyzer/Api/Archi
   - required: `AnalyzerName`, `RuleName`
 - **Query params (wire ← C#)**: `clientToken` ← `ClientToken`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, DeleteArchiveRule2Error>> DeleteArchiveRule2AsResult(DeleteArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteArchiveRule2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.ArchiveRule` · Source: `src/AmazonIamAccessAnalyzer/Api/Archi
 - **Signature**: `GetArchiveRule2(GetArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AnalyzerName`, `RuleName`
 - **Returns**: `GetArchiveRuleResponse`
+- **Result**: `Task<ApiResult<GetArchiveRuleResponse, GetArchiveRule2Error>> GetArchiveRule2AsResult(GetArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetArchiveRule2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +98,7 @@ Accessor: `client.ArchiveRule` · Source: `src/AmazonIamAccessAnalyzer/Api/Archi
   - required: `AnalyzerName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListArchiveRulesResponse`
+- **Result**: `Task<ApiResult<ListArchiveRulesResponse, ListArchiveRules2Error>> ListArchiveRules2AsResult(ListArchiveRules2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListArchiveRules2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -113,6 +118,7 @@ Accessor: `client.ArchiveRule` · Source: `src/AmazonIamAccessAnalyzer/Api/Archi
 - **Signature**: `UpdateArchiveRule2(UpdateArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AnalyzerName`, `RuleName`
 - **Returns**: `string`
+- **Result**: `Task<ApiResult<string, UpdateArchiveRule2Error>> UpdateArchiveRule2AsResult(UpdateArchiveRule2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateArchiveRule2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

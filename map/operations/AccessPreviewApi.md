@@ -11,6 +11,7 @@ Accessor: `client.AccessPreviewApi` · Source: `src/AmazonIamAccessAnalyzer/Api/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateAccessPreview(CreateAccessPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateAccessPreviewResponse`
+- **Result**: `Task<ApiResult<CreateAccessPreviewResponse, CreateAccessPreviewError>> CreateAccessPreviewAsResult(CreateAccessPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAccessPreviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetServiceQuotaExceededException([NotNullWhen(true)] out ServiceQuotaExceededException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.AccessPreviewApi` · Source: `src/AmazonIamAccessAnalyzer/Api/
   - required: `AccessPreviewId`, `AnalyzerArn`
 - **Query params (wire ← C#)**: `analyzerArn` ← `AnalyzerArn`
 - **Returns**: `GetAccessPreviewResponse`
+- **Result**: `Task<ApiResult<GetAccessPreviewResponse, GetAccessPreviewError>> GetAccessPreviewAsResult(GetAccessPreviewRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAccessPreviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.AccessPreviewApi` · Source: `src/AmazonIamAccessAnalyzer/Api/
 - **Signature**: `ListAccessPreviewFindings(ListAccessPreviewFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccessPreviewId`
 - **Returns**: `ListAccessPreviewFindingsResponse`
+- **Result**: `Task<ApiResult<ListAccessPreviewFindingsResponse, ListAccessPreviewFindingsError>> ListAccessPreviewFindingsAsResult(ListAccessPreviewFindingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccessPreviewFindingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -78,6 +81,7 @@ Accessor: `client.AccessPreviewApi` · Source: `src/AmazonIamAccessAnalyzer/Api/
   - required: `AnalyzerArn`
 - **Query params (wire ← C#)**: `analyzerArn` ← `AnalyzerArn`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAccessPreviewsResponse`
+- **Result**: `Task<ApiResult<ListAccessPreviewsResponse, ListAccessPreviewsError>> ListAccessPreviewsAsResult(ListAccessPreviewsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAccessPreviewsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
